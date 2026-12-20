@@ -46,7 +46,7 @@ def root(s):
     } catch { setError("Não foi possível carregar esse jogo. Ele pode ter sido excluído."); }
     finally { setBusy(null); }
   }, []);''',s,count=1,flags=re.S)
-    s=re.sub(r'  const createGame = useCallback\(async \(input: NewGameInput, quality: "baixa" \| "media" \| "alta"\) => \{.*?\n  \}, \[\]\);','''  const createGame = useCallback(async (input: NewGameInput, quality: "baixa" | "media" | "alta") => {
+    s=re.sub(r'  const createGame = useCallback\(async \(input: NewGameInput, quality: "baixa" \| "media" \| "alta"\) => \{.*?\n  }, \[\]\);','''  const createGame = useCallback(async (input: NewGameInput, quality: "baixa" | "media" | "alta") => {
     setBusy("Fundando sua empresa…"); setError(null);
     try { const state=newGame(input); state.settings.quality=quality; const id=createLocalGame(state,input.companyName);
       setGameId(id); setInitialState(state); setPhase("game"); window.localStorage.setItem("pe_last_game",id); setGames(listLocalGames());
@@ -75,7 +75,7 @@ def menu(s):
     return s.replace("Nenhuma empresa no ranking ainda. Seja o primeiro a fundar um império e deixe sua marca!","O ranking mundial precisa de um servidor online. Nesta versão do GitHub Pages, suas empresas e pontuações ficam salvas somente neste navegador.")
 edit("src/components/MainMenu.tsx",menu)
 edit("src/components/GameShell.tsx",lambda s:s.replace("☁️ Salvo","💾 Salvo").replace("☁️ Salvando…","💾 Salvando…").replace("☁️ Autosave ativo","💾 Salvamento automático"))
-edit("src/app/manifest.ts",lambda s:s.replace('start_url: "/",','start_url: "./",'))
+edit("src/app/manifest.ts",lambda s:s.replace('import type { MetadataRoute } from "next";','import type { MetadataRoute } from "next";' + chr(10) + 'export const dynamic = "force-static";').replace('start_url: "/",','start_url: "./",'))
 (SITE/"next.config.ts").write_text('''import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   output: "export", trailingSlash: true, images: { unoptimized: true },
