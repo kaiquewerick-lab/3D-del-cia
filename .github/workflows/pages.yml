@@ -1,3 +1,4 @@
+# Rebuild after adding force-static to the app manifest.
 name: Build and deploy PHONE EMPIRE
 
 on:
